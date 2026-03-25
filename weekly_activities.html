@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🗓️ Weekly Activities – Fill in the Blanks!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p1: #e63946; --p1l: #ffd6d8; --p1m: #ff8fa3;
+  --p2: #457b9d; --p2l: #cce4f5; --p2m: #74b3d8;
+  --green: #06d6a0; --gold: #ffd166; --purple: #7b2d8b;
+  --navy: #1d3557; --white: #fff; --bg: #f0f4f8;
+  --correct: #06d6a0; --wrong: #e63946; --empty: #adb5bd;
+  --shadow: 0 6px 24px rgba(0,0,0,0.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:linear-gradient(135deg,#ffecd2 0%,#fcb69f 25%,#a1c4fd 70%,#c2e9fb 100%);
+  min-height:100vh; padding:0 0 60px;
+}
+
+/* Blobs */
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.2;pointer-events:none;z-index:0;}
+.b1{width:350px;height:350px;background:#fcb69f;top:-80px;left:-80px;animation:bm 9s infinite ease-in-out alternate;}
+.b2{width:280px;height:280px;background:#a1c4fd;bottom:0;right:-60px;animation:bm 11s 2s infinite ease-in-out alternate;}
+.b3{width:200px;height:200px;background:#ffd166;top:40%;left:55%;animation:bm 8s 1s infinite ease-in-out alternate;}
+@keyframes bm{0%{transform:scale(1);}100%{transform:scale(1.25) translate(15px,10px);}}
+
+.page{position:relative;z-index:10;max-width:980px;margin:0 auto;padding:20px 14px 40px;}
+
+/* Header */
+.header{text-align:center;padding:16px 0 24px;}
+.main-title{
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(1.8rem,5vw,3rem);
+  color:var(--navy);
+  text-shadow:2px 3px 0 rgba(0,0,0,0.1);
+}
+.main-title span{color:var(--p1);}
+.subtitle{color:var(--p2);font-weight:700;font-size:.95rem;margin-top:4px;}
+
+/* Word bank */
+.wordbank{
+  background:rgba(255,255,255,.92);
+  border-radius:18px;padding:14px 20px;
+  margin-bottom:24px;
+  border:3px solid var(--gold);
+  box-shadow:var(--shadow);
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+}
+.wb-title{font-family:'Baloo 2',cursive;font-size:1rem;color:var(--navy);font-weight:800;margin-right:4px;}
+.chip{
+  background:linear-gradient(135deg,var(--p2),#1d6fa8);
+  color:#fff;border-radius:50px;padding:5px 16px;
+  font-weight:800;font-size:.85rem;
+  box-shadow:0 3px 8px rgba(0,0,0,.15);
+  transition:transform .2s;cursor:default;
+}
+.chip:hover{transform:scale(1.08) rotate(-2deg);}
+
+/* Tabs */
+.tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+.tab{
+  flex:1;min-width:140px;border:none;border-radius:14px;
+  padding:12px 20px;font-family:'Baloo 2',cursive;font-size:1rem;font-weight:800;
+  cursor:pointer;transition:all .2s;box-shadow:var(--shadow);
+}
+.tab1{background:linear-gradient(135deg,var(--p1),#ff8fa3);color:#fff;}
+.tab2{background:linear-gradient(135deg,var(--p2),var(--p2m));color:#fff;}
+.tab.active{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.18);}
+.tab:not(.active){opacity:.65;}
+
+/* Activity panel */
+.activity-panel{display:none;}
+.activity-panel.active{display:block;animation:fadeUp .4s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Person header */
+.person-header{
+  border-radius:18px 18px 0 0;
+  padding:16px 22px;
+  display:flex;align-items:center;gap:14px;
+  color:#fff;
+}
+.p1-header{background:linear-gradient(135deg,var(--p1),#ff8fa3);}
+.p2-header{background:linear-gradient(135deg,var(--p2),var(--p2m));}
+.person-avatar{font-size:2.6rem;}
+.person-name{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;}
+.person-sub{font-size:.85rem;opacity:.85;font-weight:600;}
+
+/* Table */
+.table-wrap{
+  background:rgba(255,255,255,.96);
+  border-radius:0 0 18px 18px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  margin-bottom:16px;
+}
+table{width:100%;border-collapse:collapse;}
+th{
+  padding:11px 14px;font-family:'Baloo 2',cursive;
+  font-size:.9rem;font-weight:800;text-align:left;
+  background:#f8f9fa;color:var(--navy);
+  border-bottom:2px solid #e9ecef;
+}
+td{
+  padding:10px 14px;border-bottom:1px solid #f0f0f0;
+  vertical-align:middle;font-size:.92rem;
+  color:var(--navy);font-weight:600;line-height:1.5;
+}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(0,0,0,.018);}
+.day-cell{
+  font-family:'Baloo 2',cursive;font-weight:800;
+  font-size:.95rem;white-space:nowrap;
+  width:56px;
+}
+.p1-day{color:var(--p1);}
+.p2-day{color:var(--p2);}
+.activity-cell{color:#555;font-size:.88rem;font-weight:600;}
+.diary-cell{line-height:1.6;}
+
+/* Input blanks */
+.blank-input{
+  display:inline-block;
+  border:none;border-bottom:2.5px dashed var(--empty);
+  background:transparent;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.92rem;
+  color:var(--navy);width:90px;text-align:center;
+  outline:none;padding:2px 4px;
+  transition:border-color .2s;
+}
+.blank-input:focus{border-color:var(--gold);}
+.blank-input.correct{
+  border-bottom:2.5px solid var(--correct);
+  color:var(--correct);
+  background:rgba(6,214,160,.08);
+  border-radius:6px;
+}
+.blank-input.wrong{
+  border-bottom:2.5px solid var(--wrong);
+  color:var(--wrong);
+  background:rgba(230,57,70,.08);
+  border-radius:6px;
+}
+
+/* Check/Reset buttons */
+.btn-row-check{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px;}
+.btn{
+  border:none;border-radius:50px;padding:8px 18px;
+  font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;
+  cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;gap:5px;
+  box-shadow:0 3px 10px rgba(0,0,0,.12);
+}
+.btn:hover{transform:scale(1.06);}
+.btn:active{transform:scale(.96);}
+.btn-check{background:linear-gradient(135deg,#06d6a0,#00c853);color:#fff;}
+.btn-reset{background:linear-gradient(135deg,#e0e0e0,#bdbdbd);color:#333;}
+.btn-show{background:linear-gradient(135deg,var(--gold),#ff9800);color:var(--navy);}
+.btn-audio{background:linear-gradient(135deg,#457b9d,#1d6fa8);color:#fff;}
+.btn-audio.playing{background:linear-gradient(135deg,#ef476f,#f72585);animation:ap .5s infinite alternate;}
+@keyframes ap{from{transform:scale(1);}to{transform:scale(1.1);}}
+
+/* Score badge */
+.score-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.9);border-radius:50px;
+  padding:6px 16px;font-weight:800;font-size:.85rem;color:var(--navy);
+  box-shadow:0 2px 8px rgba(0,0,0,.1);margin-left:10px;
+}
+
+/* ===== CONVERSATION SECTION ===== */
+.conv-section{margin-top:36px;}
+.section-header{
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(1.3rem,4vw,2rem);
+  color:#fff;
+  background:linear-gradient(135deg,var(--purple),#c678dd);
+  display:inline-block;padding:10px 26px;border-radius:50px;
+  margin-bottom:20px;
+  box-shadow:0 6px 20px rgba(123,45,139,.3);
+  transform:rotate(-1deg);
+}
+
+/* Q&A cards */
+.qa-card{
+  background:rgba(255,255,255,.94);
+  border-radius:20px;padding:18px 20px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+  animation:fadeUp .4s ease both;
+  transition:transform .2s;
+}
+.qa-card:hover{transform:translateY(-3px);}
+.qa-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--p1),var(--gold),var(--p2),var(--green));
+}
+
+.qa-num{
+  font-family:'Baloo 2',cursive;font-size:2rem;
+  color:rgba(0,0,0,.07);position:absolute;top:10px;right:16px;
+}
+
+.qa-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.qa-avatar{
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;
+  box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+.av-p1{background:linear-gradient(135deg,var(--p1),#ff8fa3);}
+.av-p2{background:linear-gradient(135deg,var(--p2),var(--p2m));}
+.av-both{background:linear-gradient(135deg,var(--purple),#c678dd);}
+
+.qa-content{flex:1;}
+.qa-role{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:2px;}
+.r-p1{color:var(--p1);}
+.r-p2{color:var(--p2);}
+.qa-text{font-size:.97rem;font-weight:700;color:var(--navy);line-height:1.55;}
+.qa-vn{font-size:.84rem;color:#666;font-style:italic;margin-top:3px;display:none;}
+.qa-vn.show{display:block;animation:fadeUp .3s ease;}
+
+.qa-btn-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;}
+.btn-vn{background:linear-gradient(135deg,#ff9800,#ffd54f);color:var(--navy);}
+.btn-hide-ans{background:linear-gradient(135deg,#90caf9,#1976d2);color:#fff;}
+
+.afi{font-size:.7rem;opacity:.8;}
+
+/* Global VN toggle for conv */
+.conv-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.btn-vn-all{background:linear-gradient(135deg,#ff9800,#ff5722);color:#fff;}
+.btn-show-all-ans{background:linear-gradient(135deg,var(--green),#00c853);color:#fff;}
+
+/* Highlight key phrase */
+.kw{color:var(--p1);font-weight:800;}
+.kw2{color:var(--p2);font-weight:800;}
+
+@media(max-width:580px){
+  td,th{padding:8px 8px;font-size:.82rem;}
+  .blank-input{width:70px;}
+  .qa-text{font-size:.9rem;}
+}
+/* ===== CHAT STYLE OVERRIDE ===== */
+
+/* mỗi dòng thành chat */
+.qa-row {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Person 1 → bên phải */
+.qa-row:has(.av-p1) {
+  justify-content: flex-end;
+}
+
+/* Person 2 → bên trái */
+.qa-row:has(.av-p2) {
+  justify-content: flex-start;
+}
+
+/* đảo vị trí avatar cho bên phải */
+.qa-row:has(.av-p1) .qa-avatar {
+  order: 2;
+}
+
+/* bubble */
+.qa-content {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  position: relative;
+  animation: fadeUp .3s ease;
+}
+
+/* bubble bên phải */
+.qa-row:has(.av-p1) .qa-content {
+  background: linear-gradient(135deg, #6ec1ff, #a8e6ff);
+color: #0b3c5d;
+}
+
+/* bubble bên trái */
+.qa-row:has(.av-p2) .qa-content {
+  background: #e5e5e6;
+}
+
+/* ẩn role cho giống chat */
+.qa-role {
+  display: none;
+}
+
+/* VN nhỏ hơn */
+.qa-vn {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+</style>
+</head>
+<body>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<div class="page">
+
+<!-- Header -->
+<div class="header">
+  <div class="main-title">🗓️ My <span>Weekly Activities</span> Diary!</div>
+  <div class="subtitle">Fill in the blanks with the correct injury words 🩹</div>
+</div>
+
+<!-- Word Bank -->
+<div class="wordbank">
+  <div class="wb-title">📦 Word Bank:</div>
+  <div class="chip">broken</div>
+  <div class="chip">bruise</div>
+  <div class="chip">burn</div>
+  <div class="chip">cut</div>
+  <div class="chip">scratch</div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab tab1 active" onclick="switchTab(1)">👦 Person 1 – Victor's Week</button>
+  <button class="tab tab2" onclick="switchTab(2)">👧 Person 2 – My Week</button>
+</div>
+
+<!-- ===== ACTIVITY 1 ===== -->
+<div class="activity-panel active" id="panel-1">
+  <div class="person-header p1-header">
+    <div class="person-avatar">👦</div>
+    <div>
+      <div class="person-name">Victor's Weekly Diary</div>
+      <div class="person-sub">Fill in: broken · bruise · burn · scratch</div>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Activity</th>
+          <th>Diary Entry</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="day-cell p1-day">Sun</td>
+          <td class="activity-cell">Play soccer</td>
+          <td class="diary-cell">Victor has a <input class="blank-input" data-ans="broken" data-person="1" placeholder="?"> leg.</td>
+        </tr>
+        <tr>
+          <td class="day-cell p1-day">Mon</td>
+          <td class="activity-cell">Take photos for the school album</td>
+          <td class="diary-cell">I got a <input class="blank-input" data-ans="bruise" data-person="1" placeholder="?"> playing baseball, and my eye looks purple!</td>
+        </tr>
+        <tr>
+          <td class="day-cell p1-day">Tue</td>
+          <td class="activity-cell">Do the science experiment</td>
+          <td class="diary-cell">—</td>
+        </tr>
+        <tr>
+          <td class="day-cell p1-day">Wed</td>
+          <td class="activity-cell">Make a cake</td>
+          <td class="diary-cell">I have a <input class="blank-input" data-ans="burn" data-person="1" placeholder="?"> on my finger. I got it when I made a cake last week, and my mom is afraid I will burn myself again!</td>
+        </tr>
+        <tr>
+          <td class="day-cell p1-day">Thu</td>
+          <td class="activity-cell">Go to the museum</td>
+          <td class="diary-cell">—</td>
+        </tr>
+        <tr>
+          <td class="day-cell p1-day">Fri</td>
+          <td class="activity-cell">Play video games</td>
+          <td class="diary-cell">I have a <input class="blank-input" data-ans="cut" data-person="1" placeholder="?"> on my finger from cutting potatoes, and it hurts!</td>
+        </tr>
+        <tr>
+          <td class="day-cell p1-day">Sat</td>
+          <td class="activity-cell">Take the cat to the vet</td>
+          <td class="diary-cell">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="btn-row-check">
+    <button class="btn btn-check" onclick="checkAnswers(1)">✅ Check Answers</button>
+    <button class="btn btn-reset" onclick="resetAnswers(1)">🔄 Reset</button>
+    <button class="btn btn-show" onclick="showAnswers(1)">💡 Show Answers</button>
+    <span class="score-badge" id="score1">⭐ 0 / 4</span>
+  </div>
+</div>
+
+<!-- ===== ACTIVITY 2 ===== -->
+<div class="activity-panel" id="panel-2">
+  <div class="person-header p2-header">
+    <div class="person-avatar">👧</div>
+    <div>
+      <div class="person-name">My Weekly Diary</div>
+      <div class="person-sub">Fill in: broken · bruise · burn · cut · scratch</div>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Activity</th>
+          <th>Diary Entry</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="day-cell p2-day">Sun</td>
+          <td class="activity-cell">Play soccer</td>
+          <td class="diary-cell">—</td>
+        </tr>
+        <tr>
+          <td class="day-cell p2-day">Mon</td>
+          <td class="activity-cell">Take photos for the school album</td>
+          <td class="diary-cell">—</td>
+        </tr>
+        <tr>
+          <td class="day-cell p2-day">Tue</td>
+          <td class="activity-cell">Do the science experiment</td>
+          <td class="diary-cell">I have a bad <input class="blank-input" data-ans="cut" data-person="2" placeholder="?"> on my hand, so I can't do it. Next time I'll be more careful with the scissors.</td>
+        </tr>
+        <tr>
+          <td class="day-cell p2-day">Wed</td>
+          <td class="activity-cell">Make a cake</td>
+          <td class="diary-cell">—</td>
+        </tr>
+        <tr>
+          <td class="day-cell p2-day">Thu</td>
+          <td class="activity-cell">Go to the museum</td>
+          <td class="diary-cell">I have a <input class="blank-input" data-ans="broken" data-person="2" placeholder="?"> leg, so I can't walk.</td>
+        </tr>
+        <tr>
+          <td class="day-cell p2-day">Fri</td>
+          <td class="activity-cell">Play video games</td>
+          <td class="diary-cell">—</td>
+        </tr>
+        <tr>
+          <td class="day-cell p2-day">Sat</td>
+          <td class="activity-cell">Take the cat to the vet</td>
+          <td class="diary-cell">My dad has to take me. I tried to get the cat and now I have a big <input class="blank-input" data-ans="scratch" data-person="2" placeholder="?">.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="btn-row-check">
+    <button class="btn btn-check" onclick="checkAnswers(2)">✅ Check Answers</button>
+    <button class="btn btn-reset" onclick="resetAnswers(2)">🔄 Reset</button>
+    <button class="btn btn-show" onclick="showAnswers(2)">💡 Show Answers</button>
+    <span class="score-badge" id="score2">⭐ 0 / 3</span>
+  </div>
+</div>
+
+<!-- ===== CONVERSATION SECTION ===== -->
+<div class="conv-section">
+  <div class="section-header">💬 Take Turns – Ask &amp; Answer!</div>
+
+  <div class="conv-controls">
+    <button class="btn btn-vn-all" onclick="toggleAllConvVN()">🇻🇳 Vietnamese All ON/OFF</button>
+  </div>
+
+  <!-- Q1 -->
+  <div class="qa-card" style="animation-delay:.05s">
+    <div class="qa-num">1</div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p2">👧</div>
+      <div class="qa-content">
+        <div class="qa-role r-p2">Person 2 asks:</div>
+        <div class="qa-text">Did you play soccer on Sunday?</div>
+        <div class="qa-vn" id="cvn-1a">👉 Bạn có chơi bóng đá vào Chủ Nhật không?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p1">👦</div>
+      <div class="qa-content">
+        <div class="qa-role r-p1">Person 1 answers:</div>
+        <div class="qa-text"><span class="kw">No, we didn't</span> play soccer because Victor had a <span class="kw">broken leg!</span> What about you? Did you play soccer?</div>
+        <div class="qa-vn" id="cvn-1b">👉 Không, chúng tôi không chơi vì Victor bị gãy chân! Còn bạn thì sao? Bạn có chơi bóng đá không?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p2">👧</div>
+      <div class="qa-content">
+        <div class="qa-role r-p2">Person 2 answers:</div>
+        <div class="qa-text"><span class="kw2">Yes, I did!</span></div>
+        <div class="qa-vn" id="cvn-1c">👉 Có, tôi đã chơi!</div>
+      </div>
+    </div>
+    <div class="qa-btn-row">
+      <button class="btn btn-audio" onclick="playAudio(1,this)">🔊 Q <span class="afi">1.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(2,this)">🔊 A1 <span class="afi">2.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(3,this)">🔊 A2 <span class="afi">3.wav</span></button>
+      <button class="btn btn-vn" onclick="toggleConvVN([`cvn-1a`,`cvn-1b`,`cvn-1c`])">🇻🇳 VN</button>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="qa-card" style="animation-delay:.1s">
+    <div class="qa-num">2</div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p1">👦</div>
+      <div class="qa-content">
+        <div class="qa-role r-p1">Person 1 asks:</div>
+        <div class="qa-text">Did you take photos on Monday?</div>
+        <div class="qa-vn" id="cvn-2a">👉 Bạn có chụp ảnh vào thứ Hai không?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p2">👧</div>
+      <div class="qa-content">
+        <div class="qa-role r-p2">Person 2 answers:</div>
+        <div class="qa-text"><span class="kw2">Yes, I did!</span> What about you?</div>
+        <div class="qa-vn" id="cvn-2b">👉 Có, tôi đã chụp! Còn bạn?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p1">👦</div>
+      <div class="qa-content">
+        <div class="qa-role r-p1">Person 1 answers:</div>
+        <div class="qa-text"><span class="kw">No, I couldn't</span> because I had a <span class="kw">bruise</span> on my eye from playing baseball. It looked purple!</div>
+        <div class="qa-vn" id="cvn-2c">👉 Không, tôi không thể vì tôi bị bầm ở mắt khi chơi bóng chày. Trông tím lắm!</div>
+      </div>
+    </div>
+    <div class="qa-btn-row">
+      <button class="btn btn-audio" onclick="playAudio(4,this)">🔊 Q <span class="afi">4.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(5,this)">🔊 A1 <span class="afi">5.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(6,this)">🔊 A2 <span class="afi">6.wav</span></button>
+      <button class="btn btn-vn" onclick="toggleConvVN([`cvn-2a`,`cvn-2b`,`cvn-2c`])">🇻🇳 VN</button>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="qa-card" style="animation-delay:.15s">
+    <div class="qa-num">3</div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p2">👧</div>
+      <div class="qa-content">
+        <div class="qa-role r-p2">Person 2 asks:</div>
+        <div class="qa-text">Did you do the science experiment on Tuesday?</div>
+        <div class="qa-vn" id="cvn-3a">👉 Bạn có làm thí nghiệm khoa học vào thứ Ba không?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p1">👦</div>
+      <div class="qa-content">
+        <div class="qa-role r-p1">Person 1 answers:</div>
+        <div class="qa-text"><span class="kw">Yes, I did!</span> What about you?</div>
+        <div class="qa-vn" id="cvn-3b">👉 Có, tôi đã làm! Còn bạn?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p2">👧</div>
+      <div class="qa-content">
+        <div class="qa-role r-p2">Person 2 answers:</div>
+        <div class="qa-text"><span class="kw2">No, I didn't</span> because I had a bad <span class="kw2">cut</span> on my hand from the scissors. I need to be more careful!</div>
+        <div class="qa-vn" id="cvn-3c">👉 Không, tôi không làm vì tôi bị vết cắt ở tay do kéo. Tôi cần cẩn thận hơn!</div>
+      </div>
+    </div>
+    <div class="qa-btn-row">
+      <button class="btn btn-audio" onclick="playAudio(7,this)">🔊 Q <span class="afi">7.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(8,this)">🔊 A1 <span class="afi">8.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(9,this)">🔊 A2 <span class="afi">9.wav</span></button>
+      <button class="btn btn-vn" onclick="toggleConvVN([`cvn-3a`,`cvn-3b`,`cvn-3c`])">🇻🇳 VN</button>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="qa-card" style="animation-delay:.2s">
+    <div class="qa-num">4</div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p1">👦</div>
+      <div class="qa-content">
+        <div class="qa-role r-p1">Person 1 asks:</div>
+        <div class="qa-text">Did you make a cake on Wednesday?</div>
+        <div class="qa-vn" id="cvn-4a">👉 Bạn có làm bánh vào thứ Tư không?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p2">👧</div>
+      <div class="qa-content">
+        <div class="qa-role r-p2">Person 2 answers:</div>
+        <div class="qa-text"><span class="kw2">Yes, I did!</span> What about you? Did you make a cake too?</div>
+        <div class="qa-vn" id="cvn-4b">👉 Có, tôi đã làm! Còn bạn? Bạn cũng làm bánh không?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p1">👦</div>
+      <div class="qa-content">
+        <div class="qa-role r-p1">Person 1 answers:</div>
+        <div class="qa-text"><span class="kw">Yes, but</span> I have a <span class="kw">burn</span> on my finger! My mom is afraid I'll burn myself again.</div>
+        <div class="qa-vn" id="cvn-4c">👉 Có, nhưng tôi bị bỏng ở ngón tay! Mẹ tôi sợ tôi sẽ bị bỏng lần nữa.</div>
+      </div>
+    </div>
+    <div class="qa-btn-row">
+      <button class="btn btn-audio" onclick="playAudio(10,this)">🔊 Q <span class="afi">10.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(11,this)">🔊 A1 <span class="afi">11.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(12,this)">🔊 A2 <span class="afi">12.wav</span></button>
+      <button class="btn btn-vn" onclick="toggleConvVN([`cvn-4a`,`cvn-4b`,`cvn-4c`])">🇻🇳 VN</button>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="qa-card" style="animation-delay:.25s">
+    <div class="qa-num">5</div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p2">👧</div>
+      <div class="qa-content">
+        <div class="qa-role r-p2">Person 2 asks:</div>
+        <div class="qa-text">Did you go to the museum on Thursday?</div>
+        <div class="qa-vn" id="cvn-5a">👉 Bạn có đi bảo tàng vào thứ Năm không?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p1">👦</div>
+      <div class="qa-content">
+        <div class="qa-role r-p1">Person 1 answers:</div>
+        <div class="qa-text"><span class="kw">Yes, I did!</span> What about you?</div>
+        <div class="qa-vn" id="cvn-5b">👉 Có, tôi đã đi! Còn bạn?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p2">👧</div>
+      <div class="qa-content">
+        <div class="qa-role r-p2">Person 2 answers:</div>
+        <div class="qa-text"><span class="kw2">No, I couldn't</span> because I had a <span class="kw2">broken leg</span> and I couldn't walk!</div>
+        <div class="qa-vn" id="cvn-5c">👉 Không, tôi không thể vì tôi bị gãy chân và không thể đi bộ!</div>
+      </div>
+    </div>
+    <div class="qa-btn-row">
+      <button class="btn btn-audio" onclick="playAudio(13,this)">🔊 Q <span class="afi">13.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(14,this)">🔊 A1 <span class="afi">14.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(15,this)">🔊 A2 <span class="afi">15.wav</span></button>
+      <button class="btn btn-vn" onclick="toggleConvVN([`cvn-5a`,`cvn-5b`,`cvn-5c`])">🇻🇳 VN</button>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="qa-card" style="animation-delay:.3s">
+    <div class="qa-num">6</div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p1">👦</div>
+      <div class="qa-content">
+        <div class="qa-role r-p1">Person 1 asks:</div>
+        <div class="qa-text">Did you play video games on Friday?</div>
+        <div class="qa-vn" id="cvn-6a">👉 Bạn có chơi trò chơi điện tử vào thứ Sáu không?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p2">👧</div>
+      <div class="qa-content">
+        <div class="qa-role r-p2">Person 2 answers:</div>
+        <div class="qa-text"><span class="kw2">Yes, I did!</span> What about you?</div>
+        <div class="qa-vn" id="cvn-6b">👉 Có, tôi đã chơi! Còn bạn?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p1">👦</div>
+      <div class="qa-content">
+        <div class="qa-role r-p1">Person 1 answers:</div>
+        <div class="qa-text"><span class="kw">Yes, but</span> I had a <span class="kw">cut</span> on my finger from cutting potatoes. It really hurt!</div>
+        <div class="qa-vn" id="cvn-6c">👉 Có, nhưng tôi bị vết cắt ở ngón tay khi thái khoai tây. Đau lắm!</div>
+      </div>
+    </div>
+    <div class="qa-btn-row">
+      <button class="btn btn-audio" onclick="playAudio(16,this)">🔊 Q <span class="afi">16.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(17,this)">🔊 A1 <span class="afi">17.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(18,this)">🔊 A2 <span class="afi">18.wav</span></button>
+      <button class="btn btn-vn" onclick="toggleConvVN([`cvn-6a`,`cvn-6b`,`cvn-6c`])">🇻🇳 VN</button>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="qa-card" style="animation-delay:.35s">
+    <div class="qa-num">7</div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p2">👧</div>
+      <div class="qa-content">
+        <div class="qa-role r-p2">Person 2 asks:</div>
+        <div class="qa-text">Did you take the cat to the vet on Saturday?</div>
+        <div class="qa-vn" id="cvn-7a">👉 Bạn có đưa mèo đi khám thú y vào thứ Bảy không?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p1">👦</div>
+      <div class="qa-content">
+        <div class="qa-role r-p1">Person 1 answers:</div>
+        <div class="qa-text"><span class="kw">Yes, I did!</span> What about you? Did you take the cat to the vet?</div>
+        <div class="qa-vn" id="cvn-7b">👉 Có, tôi đã đưa mèo đi! Còn bạn thì sao?</div>
+      </div>
+    </div>
+    <div class="qa-row">
+      <div class="qa-avatar av-p2">👧</div>
+      <div class="qa-content">
+        <div class="qa-role r-p2">Person 2 answers:</div>
+        <div class="qa-text"><span class="kw2">No, my dad took the cat</span> because I have a big <span class="kw2">scratch</span>. I tried to get the cat and it scratched me!</div>
+        <div class="qa-vn" id="cvn-7c">👉 Không, bố tôi đưa mèo đi vì tôi bị xước da. Tôi cố bắt mèo và bị nó cào!</div>
+      </div>
+    </div>
+    <div class="qa-btn-row">
+      <button class="btn btn-audio" onclick="playAudio(19,this)">🔊 Q <span class="afi">19.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(20,this)">🔊 A1 <span class="afi">20.wav</span></button>
+      <button class="btn btn-audio" onclick="playAudio(21,this)">🔊 A2 <span class="afi">21.wav</span></button>
+      <button class="btn btn-vn" onclick="toggleConvVN([`cvn-7a`,`cvn-7b`,`cvn-7c`])">🇻🇳 VN</button>
+    </div>
+  </div>
+
+</div><!-- end conv-section -->
+</div><!-- end page -->
+
+<script>
+// ===== Tab switching =====
+function switchTab(n) {
+  document.querySelectorAll('.activity-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-'+n).classList.add('active');
+  document.querySelectorAll('.tab')[n-1].classList.add('active');
+}
+
+// ===== Check answers =====
+function checkAnswers(person) {
+  const inputs = document.querySelectorAll(`.blank-input[data-person="${person}"]`);
+  let correct = 0;
+  inputs.forEach(inp => {
+    const val = inp.value.trim().toLowerCase();
+    const ans = inp.dataset.ans;
+    inp.classList.remove('correct','wrong');
+    if (!val) return;
+    if (val === ans) { inp.classList.add('correct'); correct++; }
+    else inp.classList.add('wrong');
+  });
+  document.getElementById('score'+person).textContent = '⭐ ' + correct + ' / ' + inputs.length;
+}
+
+function resetAnswers(person) {
+  const inputs = document.querySelectorAll(`.blank-input[data-person="${person}"]`);
+  inputs.forEach(inp => { inp.value=''; inp.classList.remove('correct','wrong'); });
+  document.getElementById('score'+person).textContent = '⭐ 0 / ' + inputs.length;
+}
+
+function showAnswers(person) {
+  const inputs = document.querySelectorAll(`.blank-input[data-person="${person}"]`);
+  let correct = 0;
+  inputs.forEach(inp => {
+    inp.value = inp.dataset.ans;
+    inp.classList.remove('wrong'); inp.classList.add('correct');
+    correct++;
+  });
+  document.getElementById('score'+person).textContent = '⭐ ' + correct + ' / ' + inputs.length;
+}
+
+// ===== Audio =====
+const AUDIO_TEXTS = {
+  1: "Did you play soccer on Sunday?",
+  2: "No, we didn't play soccer because Victor had a broken leg! What about you? Did you play soccer?",
+  3: "Yes, I did!",
+  4: "Did you take photos on Monday?",
+  5: "Yes, I did! What about you?",
+  6: "No, I couldn't because I had a bruise on my eye from playing baseball. It looked purple!",
+  7: "Did you do the science experiment on Tuesday?",
+  8: "Yes, I did! What about you?",
+  9: "No, I didn't because I had a bad cut on my hand from the scissors. I need to be more careful!",
+  10: "Did you make a cake on Wednesday?",
+  11: "Yes, I did! What about you? Did you make a cake too?",
+  12: "Yes, but I have a burn on my finger! My mom is afraid I'll burn myself again.",
+  13: "Did you go to the museum on Thursday?",
+  14: "Yes, I did! What about you?",
+  15: "No, I couldn't because I had a broken leg and I couldn't walk!",
+  16: "Did you play video games on Friday?",
+  17: "Yes, I did! What about you?",
+  18: "Yes, but I had a cut on my finger from cutting potatoes. It really hurt!",
+  19: "Did you take the cat to the vet on Saturday?",
+  20: "Yes, I did! What about you? Did you take the cat to the vet?",
+  21: "No, my dad took the cat because I have a big scratch. I tried to get the cat and it scratched me!"
+};
+
+// let currentUtt = null, playingBtn = null;
+// function playAudio(num, btn) {
+//   if (currentUtt) {
+//     window.speechSynthesis.cancel();
+//     if (playingBtn) { playingBtn.classList.remove('playing'); playingBtn.innerHTML = playingBtn.innerHTML.replace('⏹️','🔊'); }
+//     if (playingBtn === btn) { currentUtt = null; playingBtn = null; return; }
+//   }
+//   const text = AUDIO_TEXTS[num]; if (!text) return;
+//   const u = new SpeechSynthesisUtterance(text);
+//   u.lang='en-US'; u.rate=0.88; u.pitch=1.05;
+//   const voices = window.speechSynthesis.getVoices();
+//   const v = voices.find(v=>v.lang==='en-US'&&v.name.includes('Google'))||voices.find(v=>v.lang==='en-US')||voices[0];
+//   if (v) u.voice = v;
+//   currentUtt = u; playingBtn = btn;
+//   btn.classList.add('playing'); btn.innerHTML = btn.innerHTML.replace('🔊','⏹️');
+//   u.onend = u.onerror = () => {
+//     btn.classList.remove('playing'); btn.innerHTML = btn.innerHTML.replace('⏹️','🔊');
+//     currentUtt = null; playingBtn = null;
+//   };
+//   window.speechSynthesis.speak(u);
+// }
+// window.speechSynthesis.onvoiceschanged = ()=>window.speechSynthesis.getVoices();
+// window.speechSynthesis.getVoices();
+let currentUtterance = null;
+let currentAudio = null;
+let currentId = null;
+
+function playAudio(id, btn) {
+  const fileName = id + ".wav";
+
+  // 👉 Nếu bấm lại cùng file → pause
+  if (currentAudio && currentId === id) {
+    currentAudio.pause();
+    currentAudio = null;
+    currentId = null;
+    return;
+  }
+
+  // 👉 Nếu đang có file khác → dừng
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
+
+  const audio = new Audio(fileName);
+  currentAudio = audio;
+  currentId = id;
+
+  audio.play();
+
+  audio.onended = () => {
+    currentAudio = null;
+    currentId = null;
+  };
+}
+// ===== VN toggles =====
+function toggleConvVN(ids) {
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('show');
+  });
+}
+let vnAllState = false;
+function toggleAllConvVN() {
+  vnAllState = !vnAllState;
+  document.querySelectorAll('.qa-vn').forEach(el => el.classList.toggle('show', vnAllState));
+}
+</script>
+</body>
+</html>
